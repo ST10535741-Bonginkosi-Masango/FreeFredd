@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --color-paper: #f4f0e7;
+  --color-ink: #252525;
+  --color-muted: #59564f;
+  --color-orange: #e45f3f;
+  --color-blue: #526bce;
+  --color-lime: #c7d86a;
+
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+
+  --content-width: 72rem;
+  --radius-small: 0.35rem;
+  --radius-medium: 0.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}
