@@ -18,6 +18,9 @@ The first release should favour simple, content-driven pages. Add persistent sto
 
 Cloudflare D1, R2 and GitHub integration may support future features. They are not dependencies of the initial foundation.
 
+Before adding an integration or collecting sensitive information, follow the applicable
+[security and privacy readiness requirements](../security/readiness.md).
+
 ## Quality gates
 
 Every pull request should pass type/content checks, linting, formatting, unit tests and a production build.
