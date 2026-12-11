@@ -14,3 +14,16 @@ The current site has no API integration or client-side secret. Before adding one
 - If a browser needs a provider capability, route the request through a server endpoint that
   checks authorization, validates input, and limits the capability it exposes.
 - Scope and rotate credentials, and keep local secret files out of version control.
+
+## 3. Obtain consent before sending texts
+
+The current site does not send SMS messages. Before enabling texts:
+
+- Obtain a clear, affirmative opt-in before sending; explain the sender, message purpose, and
+  expected frequency at the point of consent.
+- Do not treat a submitted phone number, an existing relationship, or consent to another feature
+  as permission to send texts.
+- Keep a minimal record of when, how, and for what purpose consent was given, and make opt-out
+  instructions clear in messages.
+- Honour opt-outs promptly and prevent further sends for that purpose. Review applicable
+  messaging and privacy requirements before launch.
