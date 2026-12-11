@@ -5,6 +5,7 @@ Do not publish exploitable vulnerabilities, credentials or private user data in 
 Include a description, safe reproduction steps, potential impact and suggested mitigation.
 
 Project security principles:
+
 - Never commit secrets, API keys, tokens or production environment files.
 - Validate untrusted input on the server.
 - Minimise personal data collection and retention.
