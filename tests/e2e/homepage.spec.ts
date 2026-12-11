@@ -16,9 +16,9 @@ test("homepage introduces the FreeFredd workbench", async ({ page }) => {
 test("observation intake confirms valid submissions as a local demo only", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByLabel("What is happening?").fill(
-    "People in my area wait hours at the clinic to collect repeat medication.",
-  );
+  await page
+    .getByLabel("What is happening?")
+    .fill("People in my area wait hours at the clinic to collect repeat medication.");
   await page.getByLabel("Where does it happen?").fill("Soweto");
 
   await page.getByRole("button", { name: /Add to the demo workbench/i }).click();

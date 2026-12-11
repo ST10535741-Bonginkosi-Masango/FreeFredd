@@ -7,7 +7,8 @@
   --color-accent: #e11d48;
   --color-muted: #525866;
 
-  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   --content-width: 1160px;
@@ -37,6 +38,12 @@
 }
 
 /* Hard-edged workshop shadows. */
-.brutal-shadow { box-shadow: 4px 4px 0 #0c0d0e; }
-.brutal-shadow-lg { box-shadow: 6px 6px 0 #0c0d0e; }
-.brutal-shadow-accent { box-shadow: 6px 6px 0 #e11d48; }
+.brutal-shadow {
+  box-shadow: 4px 4px 0 #0c0d0e;
+}
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0 #0c0d0e;
+}
+.brutal-shadow-accent {
+  box-shadow: 6px 6px 0 #e11d48;
+}
