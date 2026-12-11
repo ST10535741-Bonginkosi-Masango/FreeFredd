@@ -27,3 +27,16 @@ The current site does not send SMS messages. Before enabling texts:
   instructions clear in messages.
 - Honour opt-outs promptly and prevent further sends for that purpose. Review applicable
   messaging and privacy requirements before launch.
+
+## 4. Enforce row-level authorization
+
+The current site has no accounts or persistent user data. Before adding them:
+
+- Authorize every read and write on the server using the authenticated identity; never trust an
+  owner or account ID supplied by the browser as proof of access.
+- For a database with row-level security, enable policies for every user-scoped table and default
+  to denying access unless a policy explicitly permits it.
+- If using a store without native row-level security, enforce the equivalent ownership check in
+  every server-side query and mutation.
+- Test anonymous access, access to another user’s records, and privileged server credentials.
+  Keep privileged credentials out of browser code.
