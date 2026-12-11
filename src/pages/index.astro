@@ -206,21 +206,23 @@ const schematics = [
         ? "auto"
         : "smooth";
 
-      document.querySelectorAll<HTMLAnchorElement>("[data-station-link]").forEach((link) => {
+      document.querySelectorAll("[data-station-link]").forEach((element) => {
+        const link = element as HTMLAnchorElement;
         link.addEventListener("click", () => {
-          const field = document.querySelector<HTMLTextAreaElement>("#problem");
+          const field = document.querySelector("#problem") as HTMLTextAreaElement | null;
           if (link.dataset.stationLink === "observe") {
             window.setTimeout(() => field?.focus(), 250);
           } else {
             window.setTimeout(() => {
-              document.querySelector<HTMLElement>("#open-work")?.scrollIntoView({ behavior: scrollBehavior });
+              const openWork = document.querySelector("#open-work") as HTMLElement | null;
+              openWork?.scrollIntoView({ behavior: scrollBehavior });
             }, 0);
           }
         });
       });
 
-      const form = document.querySelector<HTMLFormElement>("#observation-form");
-      const success = document.querySelector<HTMLDivElement>("#form-success");
+      const form = document.querySelector("#observation-form") as HTMLFormElement | null;
+      const success = document.querySelector("#form-success") as HTMLDivElement | null;
 
       if (form && success) {
         form.addEventListener("submit", (event) => {
@@ -228,13 +230,14 @@ const schematics = [
           if (!form.reportValidity()) return;
 
           success.hidden = false;
-          const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
+          const submitButton = form.querySelector("button[type='submit']") as HTMLButtonElement | null;
           if (submitButton) submitButton.textContent = "Observation added to demo";
           success.scrollIntoView({ behavior: scrollBehavior, block: "nearest" });
         });
       }
 
-      document.querySelectorAll<HTMLButtonElement>("[data-pickup]").forEach((button) => {
+      document.querySelectorAll("[data-pickup]").forEach((element) => {
+        const button = element as HTMLButtonElement;
         button.addEventListener("click", () => {
           const selected = button.getAttribute("aria-pressed") !== "true";
           const pickupId = button.dataset.pickup;
@@ -251,6 +254,6 @@ const schematics = [
           }
         });
       });
-    </script>ipt>
+    </script>ipt>ipt>
   </body>
 </html>
