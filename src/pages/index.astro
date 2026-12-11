@@ -87,7 +87,7 @@ const schematics = [
           </div>
           <div class="hero-footnote"><span class="footnote-symbol">✳</span> Observation is a contribution. Curiosity is a skill.</div>
         </div>
-        <div class="hero-board" aria-label="Illustration of a collaborative workshop workbench">
+        <div class="hero-board" role="img" aria-label="Illustration of a collaborative workshop workbench">
           <div class="board-topline"><span>WORKBENCH / 001</span><span>IN PROGRESS <i></i></span></div>
           <div class="board-paper">
             <div class="paper-stamp">FIELD<br />NOTES</div>
@@ -202,13 +202,17 @@ const schematics = [
       <span class="footer-coordinate">PRETORIA · SOUTH AFRICA <span>© FREEFREDD</span></span>
     </footer>
     <script>
+      const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+
       document.querySelectorAll("[data-station-link]").forEach((link) => {
         link.addEventListener("click", () => {
           const field = document.querySelector("#problem");
           if (link.dataset.stationLink === "observe") {
             window.setTimeout(() => field?.focus(), 250);
           } else {
-            window.setTimeout(() => document.querySelector("#open-work")?.scrollIntoView({ behavior: "smooth" }), 0);
+            window.setTimeout(() => document.querySelector("#open-work")?.scrollIntoView({ behavior: scrollBehavior }), 0);
           }
         });
       });
@@ -220,7 +224,7 @@ const schematics = [
         if (!form.reportValidity()) return;
         success.hidden = false;
         form.querySelector("button[type='submit']").textContent = "Observation added to demo";
-        success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        success.scrollIntoView({ behavior: scrollBehavior, block: "nearest" });
       });
 
       document.querySelectorAll("[data-pickup]").forEach((button) => {
