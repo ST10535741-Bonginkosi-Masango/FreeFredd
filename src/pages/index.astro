@@ -201,28 +201,26 @@ const schematics = [
       <p>Independent ideas. Shared effort. Useful things.</p>
       <span class="footer-coordinate">PRETORIA · SOUTH AFRICA <span>© FREEFREDD</span></span>
     </footer>
-    <script>
-      const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    <script lang="ts">
+      const scrollBehavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth";
 
-      document.querySelectorAll("[data-station-link]").forEach((element) => {
-        const link = /** @type {HTMLAnchorElement} */ (element);
+      document.querySelectorAll<HTMLAnchorElement>("[data-station-link]").forEach((link) => {
         link.addEventListener("click", () => {
-          const field = /** @type {HTMLTextAreaElement | null} */ (document.querySelector("#problem"));
+          const field = document.querySelector<HTMLTextAreaElement>("#problem");
           if (link.dataset.stationLink === "observe") {
             window.setTimeout(() => field?.focus(), 250);
           } else {
             window.setTimeout(() => {
-              const openWork = /** @type {HTMLElement | null} */ (document.querySelector("#open-work"));
-              openWork?.scrollIntoView({ behavior: scrollBehavior });
+              document.querySelector<HTMLElement>("#open-work")?.scrollIntoView({ behavior: scrollBehavior });
             }, 0);
           }
         });
       });
 
-      const form = /** @type {HTMLFormElement | null} */ (document.querySelector("#observation-form"));
-      const success = /** @type {HTMLDivElement | null} */ (document.querySelector("#form-success"));
+      const form = document.querySelector<HTMLFormElement>("#observation-form");
+      const success = document.querySelector<HTMLDivElement>("#form-success");
 
       if (form && success) {
         form.addEventListener("submit", (event) => {
@@ -230,14 +228,13 @@ const schematics = [
           if (!form.reportValidity()) return;
 
           success.hidden = false;
-          const submitButton = /** @type {HTMLButtonElement | null} */ (form.querySelector("button[type='submit']"));
+          const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
           if (submitButton) submitButton.textContent = "Observation added to demo";
           success.scrollIntoView({ behavior: scrollBehavior, block: "nearest" });
         });
       }
 
-      document.querySelectorAll("[data-pickup]").forEach((element) => {
-        const button = /** @type {HTMLButtonElement} */ (element);
+      document.querySelectorAll<HTMLButtonElement>("[data-pickup]").forEach((button) => {
         button.addEventListener("click", () => {
           const selected = button.getAttribute("aria-pressed") !== "true";
           const pickupId = button.dataset.pickup;
@@ -254,6 +251,6 @@ const schematics = [
           }
         });
       });
-    </script>ipt>ipt>ipt>
+    </script>ipt>ipt>ipt>ipt>
   </body>
 </html>
