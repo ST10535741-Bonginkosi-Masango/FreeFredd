@@ -40,3 +40,16 @@ The current site has no accounts or persistent user data. Before adding them:
   every server-side query and mutation.
 - Test anonymous access, access to another user’s records, and privileged server credentials.
   Keep privileged credentials out of browser code.
+
+## 5. Protect children’s information
+
+The current site has no age-gating, account, or child-specific feature. Before a feature may
+collect information from children:
+
+- Decide whether children are likely to use it and minimize collection; do not request sensitive
+  details unless the feature has a documented need and safeguards.
+- Use age-appropriate explanations and obtain and verify parental consent or authorization where
+  required before collection or sharing.
+- Define retention, deletion, access, and escalation procedures suitable for the feature.
+- Review the laws and platform requirements that apply to the intended audience and locations.
+  Parental consent alone does not establish that a feature is appropriate or compliant.
