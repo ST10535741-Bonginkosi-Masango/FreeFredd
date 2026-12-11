@@ -13,18 +13,72 @@ test("homepage introduces the FreeFredd workbench", async ({ page }) => {
   await expect(page.getByText(/Illustrative starter briefs/i)).toBeVisible();
 });
 
-test("observation intake confirms valid submissions as a local demo only", async ({ page }) => {
+test("observation confirmation starts hidden", async ({ page }) => {
   await page.goto("/");
 
-  await page
-    .getByLabel("What is happening?")
-    .fill("People in my area wait hours at the clinic to collect repeat medication.");
-  await page.getByLabel("Where does it happen?").fill("Soweto");
+  await expect(page.locator("#form-success")).toBeHidden();
+});
 
+test("invalid observation submissions do not show confirmation or change the URL", async ({ page }) => {
+  await page.goto("/");
+  const initialUrl = page.url();
+
+  await page.getByLabel("Where does it happen?").fill("Soweto");
+  await page.getByRole("button", { name: /Add to the demo workbench/i }).click();
+
+  await expect(page.locator("#form-success")).toBeHidden();
+  await expect(page).toHaveURL(initialUrl);
+});
+
+test("valid observation submissions stay local and show confirmation", async ({ page }) => {
+  await page.goto("/");
+  const initialUrl = page.url();
+  const submittedNavigationUrls: string[] = [];
+
+  page.on("request", (request) => {
+    if (request.isNavigationRequest() && request.url() !== initialUrl) {
+      submittedNavigationUrls.push(request.url());
+    }
+  });
+
+  await page.getByLabel("What is happening?").fill(
+    "People in my area wait hours at the clinic to collect repeat medication.",
+  );
+  await page.getByLabel("Where does it happen?").fill("Soweto");
   await page.getByRole("button", { name: /Add to the demo workbench/i }).click();
 
   await expect(page.getByText("Observation captured in this demo.")).toBeVisible();
   await expect(page.getByText(/Your entry has not been sent anywhere/i)).toBeVisible();
+  await expect(page).toHaveURL(initialUrl);
+  expect(submittedNavigationUrls).toEqual([]);
+});
+
+test("observation submissions do not send field values when JavaScript is disabled", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+
+  try {
+    await page.goto("/");
+    const initialUrl = page.url();
+    const submittedNavigationUrls: string[] = [];
+
+    page.on("request", (request) => {
+      if (request.isNavigationRequest() && request.url() !== initialUrl) {
+        submittedNavigationUrls.push(request.url());
+      }
+    });
+
+    await page.getByLabel("What is happening?").fill(
+      "People in my area wait hours at the clinic to collect repeat medication.",
+    );
+    await page.getByLabel("Where does it happen?").fill("Soweto");
+    await page.getByRole("button", { name: /Add to the demo workbench/i }).click();
+
+    expect(page.url()).toBe(initialUrl);
+    expect(submittedNavigationUrls).toEqual([]);
+  } finally {
+    await context.close();
+  }
 });
 
 test("help controls toggle a local demo state", async ({ page }) => {
@@ -33,6 +87,7 @@ test("help controls toggle a local demo state", async ({ page }) => {
   const helpButton = page.locator('[data-pickup="SPEC-014"]');
   const feedback = page.locator("#feedback-SPEC-014");
 
+  await expect(feedback).toBeHidden();
   await helpButton.click();
 
   await expect(helpButton).toHaveAttribute("aria-pressed", "true");
