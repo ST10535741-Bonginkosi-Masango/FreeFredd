@@ -28,7 +28,9 @@ Requirements: Node.js 22+ and npm 10+.
 2. Run npm run dev.
 3. Open the local URL printed by Astro.
 
-Useful commands: npm run dev, npm run build, npm run preview, npm run check, npm run lint, npm run format:check, npm run test and npm run test:e2e.
+Useful commands: npm run dev, npm run build, npm run check, npm run lint, npm run format:check and npm run test.
+
+For browser tests, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Cloudflare preview is not configured in this foundation milestone.
 
 ## Project principles
 
