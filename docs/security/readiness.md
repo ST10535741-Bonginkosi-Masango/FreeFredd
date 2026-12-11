@@ -77,3 +77,15 @@ font:
   notice, and verify that the request is necessary.
 - Keep an automated browser check that fails if the site starts requesting font assets from
   `fonts.googleapis.com` or `fonts.gstatic.com`.
+
+## 8. Bound third-party spending
+
+The current site has no paid API or metered provider integration. Before adding one:
+
+- Set finite usage quotas and provider-side hard limits where available; do not rely on budget
+  alerts alone to stop consumption.
+- Configure budget alerts at actionable thresholds and assign an owner to respond to them.
+- Restrict credentials and enabled services to the minimum required, and separate development
+  from production billing.
+- Provide a tested kill switch or disable path for unexpected usage. Treat provider cost estimates
+  as estimates, not guaranteed caps.
