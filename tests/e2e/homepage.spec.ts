@@ -19,7 +19,9 @@ test("observation confirmation starts hidden", async ({ page }) => {
   await expect(page.locator("#form-success")).toBeHidden();
 });
 
-test("invalid observation submissions do not show confirmation or change the URL", async ({ page }) => {
+test("invalid observation submissions do not show confirmation or change the URL", async ({
+  page,
+}) => {
   await page.goto("/");
   const initialUrl = page.url();
 
@@ -41,9 +43,9 @@ test("valid observation submissions stay local and show confirmation", async ({ 
     }
   });
 
-  await page.getByLabel("What is happening?").fill(
-    "People in my area wait hours at the clinic to collect repeat medication.",
-  );
+  await page
+    .getByLabel("What is happening?")
+    .fill("People in my area wait hours at the clinic to collect repeat medication.");
   await page.getByLabel("Where does it happen?").fill("Soweto");
   await page.getByRole("button", { name: /Add to the demo workbench/i }).click();
 
@@ -53,7 +55,9 @@ test("valid observation submissions stay local and show confirmation", async ({ 
   expect(submittedNavigationUrls).toEqual([]);
 });
 
-test("observation submissions do not send field values when JavaScript is disabled", async ({ browser }) => {
+test("observation submissions do not send field values when JavaScript is disabled", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
 
@@ -69,9 +73,9 @@ test("observation submissions do not send field values when JavaScript is disabl
       }
     });
 
-    await page.getByLabel("What is happening?").fill(
-      "People in my area wait hours at the clinic to collect repeat medication.",
-    );
+    await page
+      .getByLabel("What is happening?")
+      .fill("People in my area wait hours at the clinic to collect repeat medication.");
     await page.getByLabel("Where does it happen?").fill("Soweto");
     await page.getByRole("button", { name: /Add to the demo workbench/i }).click();
 
