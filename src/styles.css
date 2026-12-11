@@ -701,7 +701,7 @@ p {
   color: var(--color-muted);
   font-size: 9px;
 }
-.form-success {
+.form-success:not([hidden]) {
   display: grid;
   gap: 4px;
   margin-top: 10px;

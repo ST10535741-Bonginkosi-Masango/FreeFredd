@@ -231,7 +231,7 @@ const schematics = [
               class="panel-status"><i></i> DEMO FORM</span
             >
           </div>
-          <form id="observation-form">
+          <form id="observation-form" method="dialog">
             <label for="problem">What is happening?</label>
             <span class="field-help"
               >Describe the friction and who it affects. No technical language needed.</span
@@ -269,7 +269,7 @@ const schematics = [
               id="contact"
               name="contact"
               type="text"
-              autocomplete="email"
+              autocomplete="off"
               placeholder="Email or WhatsApp number"
             />
             <button class="button button-dark submit-button" type="submit"
@@ -386,43 +386,55 @@ const schematics = [
         ? "auto"
         : "smooth";
 
-      document.querySelectorAll<HTMLAnchorElement>("[data-station-link]").forEach((link) => {
+      document.querySelectorAll("[data-station-link]").forEach((link) => {
+        if (!(link instanceof HTMLAnchorElement)) return;
+
         link.addEventListener("click", () => {
-          const field = document.querySelector<HTMLTextAreaElement>("#problem");
+          const field = document.querySelector("#problem");
           if (link.dataset.stationLink === "observe") {
-            window.setTimeout(() => field?.focus(), 250);
+            window.setTimeout(() => {
+              if (field instanceof HTMLTextAreaElement) field.focus();
+            }, 250);
           } else {
-            window.setTimeout(
-              () =>
-                document.querySelector("#open-work")?.scrollIntoView({ behavior: scrollBehavior }),
-              0,
-            );
+            window.setTimeout(() => {
+              const openWork = document.querySelector("#open-work");
+              if (openWork instanceof HTMLElement) {
+                openWork.scrollIntoView({ behavior: scrollBehavior });
+              }
+            }, 0);
           }
         });
       });
 
-      const form = document.querySelector<HTMLFormElement>("#observation-form");
-      const success = document.querySelector<HTMLElement>("#form-success");
-      form?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!form.reportValidity() || !success) return;
-        success.hidden = false;
-        const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
-        if (submitButton) submitButton.textContent = "Observation added to demo";
-        success.scrollIntoView({ behavior: scrollBehavior, block: "nearest" });
-      });
+      const form = document.querySelector("#observation-form");
+      const success = document.querySelector("#form-success");
 
-      document.querySelectorAll<HTMLButtonElement>("[data-pickup]").forEach((button) => {
+      if (form instanceof HTMLFormElement && success instanceof HTMLDivElement) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+
+          success.hidden = false;
+          const submitButton = form.querySelector("button[type='submit']");
+          if (submitButton instanceof HTMLButtonElement) {
+            submitButton.textContent = "Observation added to demo";
+          }
+          success.scrollIntoView({ behavior: scrollBehavior, block: "nearest" });
+        });
+      }
+
+      document.querySelectorAll("[data-pickup]").forEach((button) => {
+        if (!(button instanceof HTMLButtonElement)) return;
+
         button.addEventListener("click", () => {
           const selected = button.getAttribute("aria-pressed") !== "true";
+          const pickupId = button.dataset.pickup;
+          const feedback = pickupId ? document.getElementById("feedback-" + pickupId) : null;
+
           button.setAttribute("aria-pressed", String(selected));
-          button.innerHTML = selected
-            ? "Added to your demo list ✓"
-            : 'I can help <span aria-hidden="true">↗</span>';
-          const feedback = document.querySelector<HTMLElement>(
-            "#feedback-" + button.dataset.pickup,
-          );
-          if (feedback) {
+          button.textContent = selected ? "Added to your demo list ✓" : "I can help ↗";
+
+          if (feedback instanceof HTMLElement) {
             feedback.hidden = !selected;
             feedback.textContent = selected
               ? "Saved in this browser demo only — no account or project team is contacted."
