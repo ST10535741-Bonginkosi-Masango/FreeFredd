@@ -59,6 +59,7 @@ test("observation submissions do not send field values when JavaScript is disabl
 
   try {
     await page.goto("/");
+    await expect(page.locator("#form-success")).toBeHidden();
     const initialUrl = page.url();
     const submittedNavigationUrls: string[] = [];
 
