@@ -53,3 +53,15 @@ collect information from children:
 - Define retention, deletion, access, and escalation procedures suitable for the feature.
 - Review the laws and platform requirements that apply to the intended audience and locations.
   Parental consent alone does not establish that a feature is appropriate or compliant.
+
+## 6. Put server-side limits on SMS
+
+The current site has no SMS endpoint or messaging provider. Before enabling texts:
+
+- Apply finite server-side quotas and cooldowns across relevant dimensions, such as account,
+  destination number, source network, and service-wide volume.
+- Make retries safe: deduplicate requests and prevent repeated sends from refreshes or automated
+  clients.
+- Add provider spend thresholds and a circuit breaker that stops sends when limits are reached.
+- Monitor rejected and unusual send patterns without logging message contents or unnecessary
+  personal data. Do not rely on browser-side throttling.
