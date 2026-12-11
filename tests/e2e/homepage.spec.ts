@@ -11,6 +11,19 @@ test("homepage introduces the FreeFredd workbench", async ({ page }) => {
     }),
   ).toBeVisible();
   await expect(page.getByText(/Illustrative starter briefs/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Privacy notice" })).toHaveAttribute(
+    "href",
+    "/privacy",
+  );
+});
+
+test("privacy notice explains current demo data handling", async ({ page }) => {
+  await page.goto("/privacy");
+
+  await expect(page).toHaveTitle(/Privacy notice — FreeFredd/);
+  await expect(page.getByRole("heading", { name: "Privacy notice", level: 1 })).toBeVisible();
+  await expect(page.getByText(/does not send or save your entries/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Website delivery" })).toBeVisible();
 });
 
 test("observation confirmation starts hidden", async ({ page }) => {
