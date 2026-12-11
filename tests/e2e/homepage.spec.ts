@@ -26,6 +26,21 @@ test("privacy notice explains current demo data handling", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Website delivery" })).toBeVisible();
 });
 
+test("homepage does not request Google Fonts assets", async ({ page }) => {
+  const fontRequests: string[] = [];
+
+  page.on("request", (request) => {
+    const hostname = new URL(request.url()).hostname;
+    if (hostname === "fonts.googleapis.com" || hostname === "fonts.gstatic.com") {
+      fontRequests.push(request.url());
+    }
+  });
+
+  await page.goto("/");
+
+  expect(fontRequests).toEqual([]);
+});
+
 test("observation confirmation starts hidden", async ({ page }) => {
   await page.goto("/");
 

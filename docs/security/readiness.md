@@ -65,3 +65,15 @@ The current site has no SMS endpoint or messaging provider. Before enabling text
 - Add provider spend thresholds and a circuit breaker that stops sends when limits are reached.
 - Monitor rejected and unusual send patterns without logging message contents or unnecessary
   personal data. Do not rely on browser-side throttling.
+
+## 7. Avoid third-party font requests
+
+The current CSS uses a system font stack and does not request Google Fonts. Before adding a web
+font:
+
+- Prefer system fonts or bundle a properly licensed font with the site so rendering does not
+  contact a font provider.
+- If an external font service is proposed, assess its privacy impact, disclose it in the privacy
+  notice, and verify that the request is necessary.
+- Keep an automated browser check that fails if the site starts requesting font assets from
+  `fonts.googleapis.com` or `fonts.gstatic.com`.
