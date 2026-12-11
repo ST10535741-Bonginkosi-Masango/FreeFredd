@@ -89,3 +89,16 @@ The current site has no paid API or metered provider integration. Before adding 
   from production billing.
 - Provide a tested kill switch or disable path for unexpected usage. Treat provider cost estimates
   as estimates, not guaranteed caps.
+
+## 9. Avoid biometric collection by default
+
+The current site does not use a camera or process face scans or other biometric data. Before
+considering biometric processing:
+
+- Document why it is necessary and proportionate, assess the risks, and offer a practical
+  non-biometric alternative.
+- Explain the specific data, purpose, retention, and sharing in clear language and obtain explicit,
+  informed consent where appropriate. Consent alone does not establish that processing is lawful.
+- Minimize collection and retention; define access controls, deletion, and incident handling before
+  any data is captured.
+- Obtain specialist privacy and legal review for the jurisdictions and populations involved.
