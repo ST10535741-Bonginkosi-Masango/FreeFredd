@@ -102,3 +102,16 @@ considering biometric processing:
 - Minimize collection and retention; define access controls, deletion, and incident handling before
   any data is captured.
 - Obtain specialist privacy and legal review for the jurisdictions and populations involved.
+
+## 10. Keep chatbot policy answers grounded
+
+The current site has no chatbot or generated policy answers. Before adding one:
+
+- Treat approved, maintained policy pages as authoritative; do not let generated text create or
+  change policy.
+- Ground answers in current, approved sources and show links and relevant dates so contributors
+  can verify them.
+- Say when no reliable source is available, avoid guessing about legal rights or obligations, and
+  route high-impact questions to a maintainer.
+- Clearly identify AI-generated responses and provide a way to report inaccurate or outdated
+  answers.
